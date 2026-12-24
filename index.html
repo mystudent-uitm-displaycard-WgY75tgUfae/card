@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Student card – design mockup</title>
+<style>
+/* Original image is 767 x 1290; --u is one of its pixels */
+*{box-sizing:border-box;margin:0}
+:root{--u:min(100vw/767,100vh/1290)}
+@supports(height:100dvh){:root{--u:min(100vw/767,100dvh/1290)}}
+body{height:100vh;height:100dvh;display:grid;place-items:center;background:#fff;overflow:hidden}
+.screen{position:relative;width:calc(767*var(--u));height:calc(1290*var(--u));overflow:hidden}
+.bar,.bg{position:absolute;left:0;width:100%;display:block}
+.top{top:0;height:calc(106*var(--u));box-shadow:0 2px 6px #0003}
+.bg{top:calc(106*var(--u));height:calc(1082*var(--u))}
+.nav{top:calc(1163*var(--u));height:calc(127*var(--u));pointer-events:none}
+.card{position:absolute;left:calc(89*var(--u));top:calc(147*var(--u));width:calc(589*var(--u));height:calc(935*var(--u));border:0;padding:0;background:none;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card:focus-visible{outline:3px solid #1b6fff;outline-offset:4px;border-radius:calc(35*var(--u))}
+.inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.card[aria-pressed=true] .inner{transform:rotateY(180deg)}
+.inner img{position:absolute;inset:0;width:100%;height:100%;border-radius:calc(35*var(--u));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<main class="screen">
+<img class="bg" src="background.jpg" alt="">
+<button class="card" type="button" aria-pressed="false" aria-label="Sample student card, flip to see the other side">
+<span class="inner"><img src="harith-front.png" alt=""><img class="back" src="harith-back.png" alt=""></span>
+</button>
+<img class="bar top" src="header (1).png" alt="MyStudent header, sample design mockup">
+<img class="bar nav" src="nav (2).png" alt="Navigation bar, sample: Pengimbas QR, Wifi@UiTM, Home, Kad Digital, Jadual Kelas">
+</main>
+<script>
+const c=document.querySelector('.card');
+c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');
+</script>
+</body>
+</html>
